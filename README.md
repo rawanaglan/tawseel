@@ -11,10 +11,10 @@ Every action calls the matching Milestone 2 procedure, function or view; the web
 |---|---|
 | `Tawseel.sln`, `Tawseel/` | The website (C#, HTML, CSS, JavaScript) |
 | `tawseel_base.sql` | The database the website runs on. Provided by the Databases I course for Milestone 3; only the database name was changed |
+| `seed_data.sql` | Mock sample data: invented people, businesses, products and orders |
 | `Team_87.sql` | Our read-only helper views and functions for the website |
 | `tawseel.sql` | Our own Milestone 2 database: tables, views, functions and procedures |
 
-**Not included:** the course's `seed_data.sql`, which adds the sample accounts and products.
 `tawseel.sql` and `tawseel_base.sql` create a database with the same name, and `tawseel.sql` deletes an
 existing one first. Run only `tawseel_base.sql` for the website.
 
@@ -22,7 +22,7 @@ existing one first. Run only `tawseel_base.sql` for the website.
 
 1. **Database.** In Visual Studio or SSMS, connected to `(localdb)\MSSQLLocalDB`, run in this order:
    1. `tawseel_base.sql` (creates `LocalDeliveryMarketplace_Team_87`)
-   2. the course's `seed_data.sql`
+   2. `seed_data.sql` (mock sample data)
    3. **`Team_87.sql`** (our read-only helper views and functions)
 2. **Website.** Open `Tawseel.sln` in Visual Studio and press **F5**.
    The first build downloads one package (`Microsoft.Data.SqlClient`), so you need internet once.
@@ -59,6 +59,7 @@ Tawseel/
   wwwroot/                   the interface (HTML, CSS, JavaScript; no frameworks)
 Team_87.sql                  helper views/functions, read-only
 tawseel_base.sql             database from the course
+seed_data.sql                mock sample data
 tawseel.sql                  our own Milestone 2 database
 ```
 
