@@ -10,17 +10,18 @@ Every action calls the matching Milestone 2 procedure, function or view; the web
 | File | What it is |
 |---|---|
 | `Tawseel.sln`, `Tawseel/` | The website (C#, HTML, CSS, JavaScript) |
-| `tawseel.sql` | Our Milestone 2 database: tables, views, functions and procedures |
-| `Team_87.sql` | Read-only helper views and functions for the website |
+| `tawseel_base.sql` | The database the website runs on. Provided by the Databases I course for Milestone 3; only the database name was changed |
+| `Team_87.sql` | Our read-only helper views and functions for the website |
+| `tawseel.sql` | Our own Milestone 2 database: tables, views, functions and procedures |
 
-**Not included:** the course's database script and `seed_data.sql`. The website needs both, because
-some of the helpers it reads (such as `h_ZoneList`, `h_GetUserId` and `h_CartItems`) and the sample
-accounts come from them. `tawseel.sql` does not contain those helpers, so it cannot run the website by itself.
+**Not included:** the course's `seed_data.sql`, which adds the sample accounts and products.
+`tawseel.sql` and `tawseel_base.sql` create a database with the same name, and `tawseel.sql` deletes an
+existing one first. Run only `tawseel_base.sql` for the website.
 
 ## Run it
 
 1. **Database.** In Visual Studio or SSMS, connected to `(localdb)\MSSQLLocalDB`, run in this order:
-   1. the course's database script (creates `LocalDeliveryMarketplace_Team_87`)
+   1. `tawseel_base.sql` (creates `LocalDeliveryMarketplace_Team_87`)
    2. the course's `seed_data.sql`
    3. **`Team_87.sql`** (our read-only helper views and functions)
 2. **Website.** Open `Tawseel.sln` in Visual Studio and press **F5**.
@@ -57,7 +58,8 @@ Tawseel/
   Endpoints/*.cs             one file per component; each action names the M2 object it uses
   wwwroot/                   the interface (HTML, CSS, JavaScript; no frameworks)
 Team_87.sql                  helper views/functions, read-only
-tawseel.sql                  our Milestone 2 database
+tawseel_base.sql             database from the course
+tawseel.sql                  our own Milestone 2 database
 ```
 
 - The signed-in user's id lives in a secure cookie; nobody types their own id, and every
